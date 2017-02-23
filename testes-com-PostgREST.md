@@ -104,3 +104,54 @@ server {
 }
 ```
 
+## Resultados
+
+```
+
+Example counting:
+
+```sh
+echo "SELECT count(*) FROM lib.issn_l where issn>1234567;" \
+  | pgbench  -h localhost -U postgres -d restest -t 500 -P 1 -f -
+```
+
+Results:
+
+```
+SELECT lib.issn_isC(2550839)
+	latency average: 0.538 ms
+	latency stddev: 0.123 ms
+
+SELECT isc FROM vwint_issn_isc WHERE issn=2550839
+	latency average: 0.338 ms
+	latency stddev: 0.135 ms
+	latency average: 0.213 ms
+	latency stddev: 0.174 ms
+
+SELECT lib.issn_N2Ns(2550839)
+	latency1 average: 0.700 ms
+	latency1 stddev: 0.291 ms
+	latency2 average: 0.805 ms
+	latency2 stddev: 0.210 ms
+
+SELECT issns FROM vwint_issn_n2ns WHERE issn=2550839
+	latency1 average: 1.333 ms
+	latency1 stddev: 0.455 ms
+	latency2 average: 1.526 ms
+	latency2 stddev: 0.724 ms
+	latency3 average: 1.415 ms
+	latency4 stddev: 0.551 ms
+
+SELECT lib.issn_N2Ns(1525003)
+	latency average: 0.903 ms
+	latency stddev: 0.227 ms
+
+SELECT issns FROM vwint_issn_n2ns WHERE issn=1525003
+	latency average: 6.926 ms
+	latency stddev: 1.577 ms
+	latency2 average: 5.557 ms
+	latency2 stddev: 1.616 ms
+```
+
+The first ones are examples of  "after some juggling", to obtain a equivalent result by direct quering...
+
