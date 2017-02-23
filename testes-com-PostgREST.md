@@ -108,7 +108,7 @@ server {
 
 ```
 
-Example counting:
+Example counting with [pgbench](https://www.postgresql.org/docs/current/static/pgbench.html):
 
 ```sh
 echo "SELECT count(*) FROM lib.issn_l where issn>1234567;" \
