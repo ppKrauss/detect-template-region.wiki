@@ -31,6 +31,7 @@ psql -h localhost -U postgres restest
 
 ```
 server {
+
 	server_name pg.jats.science;
 	root /var/www/pg/html;
 	index index.html index.htm;
