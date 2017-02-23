@@ -28,6 +28,7 @@ psql -h localhost -U postgres restest
 * http://pg.jats.science/urn:issn:1096756/N2Ns
 
 ## Configurações NGINX
+Ver http://pg.jats.science/pg-nginx.conf
 
 ```
 server {
